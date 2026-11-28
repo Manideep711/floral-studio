@@ -1,0 +1,141 @@
+/*
+ * Visual polish layer. Loaded last so it refines the existing theme without
+ * touching component structure. Adds a warm festival palette (marigold,
+ * rose, turmeric) alongside the existing deep green, plus depth and rhythm.
+ */
+:root {
+  --marigold: #e39a2d;
+  --marigold-soft: #fbe7c4;
+  --rose: #c4527a;
+  --rose-soft: #f8dde6;
+  --cream: #fffbf4;
+  --paper: #fffdf8;
+  --line: #e4e3d8;
+  --shadow-soft: 0 1px 2px #1b2e2a0a, 0 8px 24px #1b2e2a0d;
+  --shadow-lift: 0 2px 4px #1b2e2a0d, 0 18px 40px #1b2e2a17;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, #fdf1dc 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, #fbeef2 0%, transparent 55%),
+    var(--paper);
+  background-attachment: fixed;
+}
+::selection { background: var(--marigold-soft); }
+
+/* Header: frosted, warm, always slightly lifted. */
+.site-header.resizable-nav,
+.home-page .site-header.resizable-nav {
+  background: #fffdf8d9;
+  border: 1px solid #ecebe0;
+  border-radius: 999px;
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+.site-header.resizable-nav[data-compact=true] { background: #fffdf8eb; border-color: #e7e5d8; box-shadow: var(--shadow-lift); }
+.resizable-nav .brand-mark { color: var(--marigold); }
+@media(max-width: 700px) {
+  .site-header.resizable-nav,
+  .home-page .site-header.resizable-nav { border-radius: 28px; }
+}
+
+/* Eyebrows read as small festive labels. */
+.flower-story .eyebrow,
+.studio-heading .eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #8a5a14; letter-spacing: .12em; text-transform: uppercase; font-size: 11px;
+}
+.flower-story .eyebrow::before,
+.studio-heading .eyebrow::before {
+  content: ''; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--marigold); box-shadow: 0 0 0 3px var(--marigold-soft);
+}
+
+/* Hero */
+.story-intro h1 { letter-spacing: -.035em; }
+.story-intro h1 em { color: var(--green); }
+.story-intro .hero-description { color: #4b5d58; font-size: 17px; }
+.story-intro .hero-signature [lang=te] { color: var(--rose); }
+.story-intro .story-trail-cta { box-shadow: 0 10px 24px #18544a33, inset 0 1px 0 #ffffff1f; }
+.story-intro .story-trail-cta:hover { background: #164640; }
+
+/* Soft sun-and-petal glow behind the sculpture, plus a grounded shadow. */
+.story-sculpture { isolation: isolate; }
+.story-sculpture::before {
+  content: ''; position: absolute; inset: 6% 4% 10%; z-index: -1; border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 42% 45%, #fcd99a 0%, #fcd99a00 70%),
+    radial-gradient(closest-side at 62% 58%, #f7c6d4 0%, #f7c6d400 72%);
+  filter: blur(28px); opacity: .85;
+}
+.story-sculpture::after {
+  content: ''; position: absolute; left: 18%; right: 18%; bottom: 9%; height: 10%; z-index: -1;
+  border-radius: 50%; background: radial-gradient(closest-side, #5a4a2a26, #5a4a2a00);
+}
+
+/* Grid recedes into the warm paper. */
+.story-grid { color: #d9cdb4; opacity: .55; }
+
+/* Story chapters */
+.story-chapter, .story-finish { border-top-color: #ece9dc; }
+.story-chapter h2, .story-finish h2 { letter-spacing: -.02em; }
+.story-chapter.current h2 { color: var(--green); }
+.story-templates.sliding-choices button strong { font-family: var(--serif); font-weight: 500; font-size: 16px; }
+.story-tradition { border-top-color: #ece9dc; }
+
+/* Buttons: a touch of depth and tactility. */
+.primary-button {
+  background: linear-gradient(180deg, #1d6155 0%, var(--green) 100%);
+  border-color: #134a41;
+  box-shadow: 0 1px 0 #ffffff26 inset, 0 6px 16px #18544a2b;
+  transition: transform 160ms ease, box-shadow 160ms ease, background-color 160ms;
+}
+.primary-button:hover:not(:disabled) { background: linear-gradient(180deg, #19574c 0%, var(--green-hover) 100%); box-shadow: 0 1px 0 #ffffff26 inset, 0 10px 22px #18544a38; transform: translateY(-1px); }
+.primary-button:active:not(:disabled) { transform: translateY(0); box-shadow: 0 1px 0 #ffffff1a inset, 0 3px 8px #18544a2b; }
+.secondary-button { background: #ffffffb3; border-color: #d8d9cc; }
+.secondary-button:hover:not(:disabled) { background: #fff; border-color: #c3c7b6; }
+.template-launcher .primary-button { background: #fffaf0; border-color: #fffaf0; color: #17473e; }
+.template-launcher .primary-button:hover:not(:disabled) { background: #fff1d6; }
+
+/* Studio */
+.studio-heading h1 { letter-spacing: -.03em; }
+.template-launcher {
+  background:
+    radial-gradient(600px 260px at 100% 0%, #e39a2d38 0%, transparent 70%),
+    radial-gradient(420px 220px at 0% 100%, #c4527a26 0%, transparent 70%),
+    linear-gradient(135deg, #18463f 0%, #123832 100%);
+  border-radius: 20px;
+  box-shadow: var(--shadow-lift);
+}
+.template-launcher-copy .eyebrow { color: #f3cf8f; letter-spacing: .12em; text-transform: uppercase; }
+.canvas-panel { border-radius: 18px; border-color: #e7e5da; box-shadow: var(--shadow-soft); overflow: hidden; }
+.control-panel { border-radius: 18px; border-color: #e7e5da; box-shadow: var(--shadow-soft); background: #fff; }
+.add-layer { border-radius: 12px; border-style: dashed; background: #fffdf8; }
+.add-layer:hover:not(:disabled) { border-color: var(--marigold); background: #fff8ea; }
+
+/* Footer: a quiet warm band with the Telugu signature. */
+.site-footer {
+  margin-top: 56px; padding: 28px 32px 36px;
+  border-top: 1px solid #ece9dc; color: #6a6f62;
+}
+.site-footer [lang=te] { color: var(--rose); font-size: 20px; }
+.footer-brand { color: var(--marigold); }
+
+/* Focus rings echo the marigold accent. */
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline-color: var(--marigold); }
+
+@media(prefers-reduced-motion: reduce) {
+  .primary-button, .primary-button:hover:not(:disabled) { transform: none; }
+}
+@media(prefers-reduced-transparency: reduce) {
+  .site-header.resizable-nav, .home-page .site-header.resizable-nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fffdf8; }
+}
+@media(forced-colors: active) {
+  .story-sculpture::before, .story-sculpture::after { display: none; }
+}
+
+/* Warm the preview surfaces so they sit on the same paper as the page. */
+.canvas-area { background: radial-gradient(70% 60% at 50% 55%, #fff6e6 0%, #f6f1e6 100%); }
+.garden-plain .festival-stage { border-radius: 20px; border-color: #e7e5da; box-shadow: var(--shadow-soft); }
