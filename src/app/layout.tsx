@@ -16,6 +16,7 @@ import "./bloom.css";
 import "./premium.css";
 import "./typography.css";
 import "./language.css";
+import "./polish.css";
 
 const editorial = localFont({src:[{path:"../../public/fonts/lora-400.ttf",weight:"400",style:"normal"},{path:"../../public/fonts/lora-500.ttf",weight:"500",style:"normal"},{path:"../../public/fonts/lora-600.ttf",weight:"600",style:"normal"},{path:"../../public/fonts/lora-700.ttf",weight:"700",style:"normal"}],variable:"--font-editorial",display:"swap"});
 const interfaceFont = localFont({src:[{path:"../../public/fonts/poppins-400.woff2",weight:"400",style:"normal"},{path:"../../public/fonts/poppins-500.woff2",weight:"500",style:"normal"},{path:"../../public/fonts/poppins-600.woff2",weight:"600",style:"normal"},{path:"../../public/fonts/poppins-700.woff2",weight:"700",style:"normal"}],variable:"--font-interface",display:"swap"});
